@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>کاربان | Karban</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">K</div>
+      <div>
+        <h2>کاربان</h2>
+        <small>مدیریت هوشمند کارها</small>
+      </div>
+    </div>
+
+    <nav class="navigation">
+      <button class="nav-item active" data-page="home"><span>⌂</span><span data-i18n="home">خانه</span></button>
+      <button class="nav-item" data-page="settings"><span>⚙</span><span data-i18n="settings">تنظیمات</span></button>
+      <button class="nav-item" data-page="add"><span>＋</span><span data-i18n="add">افزودن</span></button>
+      <button class="nav-item" data-page="tasks"><span>☷</span><span data-i18n="tasks">لیست کار</span></button>
+      <button class="nav-item" data-page="timer"><span>◷</span><span data-i18n="timer">تایمر</span></button>
+      <button class="nav-item" data-page="alarm"><span>♬</span><span data-i18n="alarm">آلارم</span></button>
+    </nav>
+
+    <div class="sidebar-footer">✦ <span data-i18n="footer">هر روز یک قدم جلوتر</span></div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <h1 id="pageTitle">خانه</h1>
+        <p id="pageSubtitle">به کاربان خوش آمدی</p>
+      </div>
+      <div class="top-actions">
+        <span class="status-dot"></span>
+        <span data-i18n="ready">آماده برای شروع</span>
+      </div>
+    </header>
+
+    <!-- HOME -->
+    <section class="page active" id="home">
+      <div class="welcome-card">
+        <div>
+          <span class="eyebrow" data-i18n="welcomeTag">شروع یک روز بهتر</span>
+          <h2 data-i18n="welcomeTitle">کارهای بزرگ با قدم‌های کوچک شروع می‌شوند.</h2>
+          <p data-i18n="welcomeText">کاربان همراه توست تا وظایفت را مرتب کنی و به هدف‌هایت برسی.</p>
+          <button class="primary-btn" data-go="add" data-i18n="start">افزودن اولین کار</button>
+        </div>
+        <div class="welcome-art">✦</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span data-i18n="allTasks">همه کارها</span>
+          <strong id="totalCount">۰</strong>
+        </div>
+        <div class="stat-card">
+          <span data-i18n="completed">انجام‌شده</span>
+          <strong id="doneCount">۰</strong>
+        </div>
+        <div class="stat-card">
+          <span data-i18n="remaining">باقی‌مانده</span>
+          <strong id="remainingCount">۰</strong>
+        </div>
+      </div>
+
+      <div class="content-card progress-card">
+        <div class="progress-heading">
+          <div>
+            <h3 data-i18n="dailyProgress">پیشرفت روزانه</h3>
+            <p data-i18n="progressDesc">میزان انجام وظایف امروز</p>
+          </div>
+          <strong id="progressPercent">۰٪</strong>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <p id="progressMessage" class="small-note">هنوز شروع نکردی؛ از اولین کار شروع کن!</p>
+      </div>
+
+      <div class="content-card quote-card">
+        <span class="quote-mark">“</span>
+        <h3 data-i18n="quoteTitle">جمله امروز</h3>
+        <p id="quoteText">موفقیت نتیجه قدم‌های کوچکی است که هر روز برمی‌داری.</p>
+        <button class="text-btn" id="newQuote" data-i18n="newQuote">جمله جدید</button>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="page" id="settings">
+      <div class="content-card">
+        <h2 data-i18n="appearance">ظاهر برنامه</h2>
+
+        <div class="setting-row">
+          <div><strong data-i18n="theme">تم برنامه</strong><p data-i18n="themeDesc">روشن یا تاریک</p></div>
+          <select id="themeSelect">
+            <option value="light" data-i18n="light">روشن</option>
+            <option value="dark" data-i18n="dark">تاریک</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div><strong data-i18n="color">رنگ اصلی</strong><p data-i18n="colorDesc">رنگ دکمه‌ها</p></div>
+          <input type="color" id="accentSelect" value="#7658e8">
+        </div>
+
+        <div class="setting-row">
+          <div><strong data-i18n="language">زبان</strong><p data-i18n="languageDesc">زبان برنامه</p></div>
+          <select id="languageSelect">
+            <option value="fa">فارسی</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div><strong data-i18n="font">فونت</strong><p data-i18n="fontDesc">ظاهر نوشته‌ها</p></div>
+          <select id="fontSelect">
+            <option value="system" data-i18n="defaultFont">پیش‌فرض</option>
+            <option value="tahoma">Tahoma</option>
+            <option value="arial">Arial</option>
+            <option value="georgia">Georgia</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADD -->
+    <section class="page" id="add">
+      <div class="content-card form-card">
+        <h2 data-i18n="newTask">ثبت وظیفه جدید</h2>
+        <form id="taskForm">
+          <label for="taskName" data-i18n="taskName">عنوان وظیفه</label>
+          <input id="taskName" required maxlength="120" data-placeholder="taskPlaceholder" placeholder="مثلاً مطالعه کتاب">
+
+          <label for="taskDescription" data-i18n="description">توضیحات</label>
+          <textarea id="taskDescription" rows="3" data-placeholder="descriptionPlaceholder" placeholder="توضیحات اختیاری"></textarea>
+
+          <label for="taskPriority" data-i18n="priority">اولویت از ۱ تا ۱۰</label>
+          <div class="priority-control">
+            <input id="taskPriority" type="range" min="1" max="10" value="5">
+            <strong id="priorityValue">۵</strong>
+          </div>
+
+          <label for="taskTime" data-i18n="time">ساعت انجام / یادآوری</label>
+          <input id="taskTime" type="time" required>
+
+          <label for="taskSchedule" data-i18n="schedule">زمان‌بندی</label>
+          <select id="taskSchedule">
+            <option value="always" data-i18n="always">همیشگی</option>
+            <option value="today" data-i18n="today">فقط امروز</option>
+            <option value="custom" data-i18n="custom">سفارشی</option>
+          </select>
+
+          <div id="customDays" class="days-box hidden">
+            <p data-i18n="chooseDays">روزهای موردنظر را انتخاب کن:</p>
+            <div class="days-grid">
+              <label><input type="checkbox" value="6"><span data-i18n="sat">شنبه</span></label>
+              <label><input type="checkbox" value="0"><span data-i18n="sun">یکشنبه</span></label>
+              <label><input type="checkbox" value="1"><span data-i18n="mon">دوشنبه</span></label>
+              <label><input type="checkbox" value="2"><span data-i18n="tue">سه‌شنبه</span></label>
+              <label><input type="checkbox" value="3"><span data-i18n="wed">چهارشنبه</span></label>
+              <label><input type="checkbox" value="4"><span data-i18n="thu">پنجشنبه</span></label>
+              <label><input type="checkbox" value="5"><span data-i18n="fri">جمعه</span></label>
+            </div>
+          </div>
+
+          <button type="submit" class="primary-btn full-btn" data-i18n="saveTask">ذخیره وظیفه</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TASKS -->
+    <section class="page" id="tasks">
+      <div class="list-heading">
+        <div>
+          <h2 data-i18n="yourTasks">وظایف تو</h2>
+          <p data-i18n="sortInfo">وظایف بر اساس اولویت مرتب می‌شوند.</p>
+        </div>
+        <button class="primary-btn" data-go="add" data-i18n="addNew">＋ افزودن کار</button>
+      </div>
+      <div id="taskList" class="task-list"></div>
+    </section>
+
+    <!-- TIMER -->
+    <section class="page" id="timer">
+      <div class="content-card timer-card">
+        <div class="timer-intro">
+          <span class="timer-icon">◷</span>
+          <h2 data-i18n="timerTitle">تایمر کاربان</h2>
+          <p data-i18n="timerDesc">زمان موردنظرت را تنظیم کن و شروع کن.</p>
+        </div>
+
+        <div class="timer-display" id="timerDisplay">00:00:00</div>
+
+        <div class="timer-inputs">
+          <div>
+            <label for="timerHours" data-i18n="hours">ساعت</label>
+            <input id="timerHours" type="number" min="0" max="99" value="0">
+          </div>
+          <div>
+            <label for="timerMinutes" data-i18n="minutes">دقیقه</label>
+            <input id="timerMinutes" type="number" min="0" max="59" value="5">
+          </div>
+          <div>
+            <label for="timerSeconds" data-i18n="seconds">ثانیه</label>
+            <input id="timerSeconds" type="number" min="0" max="59" value="0">
+          </div>
+        </div>
+
+        <div class="timer-sound">
+          <label for="timerSound" data-i18n="finishSound">صدای پایان تایمر</label>
+          <select id="timerSound">
+            <option value="bell" data-i18n="bell">زنگ ملایم</option>
+            <option value="digital" data-i18n="digital">صدای دیجیتال</option>
+            <option value="beep" data-i18n="beep">بوق کوتاه</option>
+            <option value="custom" data-i18n="personalSound">صدای شخصی</option>
+          </select>
+          <button class="secondary-btn" id="previewTimerSound" data-i18n="previewSound">شنیدن صدا</button>
+        </div>
+
+        <div class="timer-buttons">
+          <button class="primary-btn" id="startTimer" data-i18n="startTimer">شروع</button>
+          <button class="secondary-btn" id="pauseTimer" data-i18n="pauseTimer">توقف</button>
+          <button class="secondary-btn" id="resetTimer" data-i18n="resetTimer">از نو</button>
+        </div>
+
+        <p id="timerStatus" class="timer-status" data-i18n="timerReady">تایمر آماده است.</p>
+      </div>
+    </section>
+
+    <!-- ALARM -->
+    <section class="page" id="alarm">
+      <div class="content-card">
+        <h2 data-i18n="alarmSettings">تنظیم صدای آلارم</h2>
+        <p data-i18n="alarmDesc">صدای موردعلاقه‌ات را انتخاب کن.</p>
+
+        <label for="alarmSound" data-i18n="alarmSound">صدای آلارم</label>
+        <select id="alarmSound">
+          <option value="bell" data-i18n="bell">زنگ ملایم</option>
+          <option value="digital" data-i18n="digital">صدای دیجیتال</option>
+          <option value="beep" data-i18n="beep">بوق کوتاه</option>
+          <option value="custom" data-i18n="personalSound">صدای شخصی</option>
+        </select>
+
+        <button class="secondary-btn" id="testAlarm" data-i18n="testSound">پخش صدای آزمایشی</button>
+
+        <div class="upload-box">
+          <strong data-i18n="uploadSound">افزودن صدای دلخواه</strong>
+          <p data-i18n="uploadDesc">فایل صوتی خودت را انتخاب کن.</p>
+          <input id="soundFile" type="file" accept="audio/*">
+          <p id="soundStatus" class="small-note"></p>
+        </div>
+
+        <div class="alarm-note" data-i18n="alarmNote">برای اجرای آلارم، کاربان باید در مرورگر باز باشد.</div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- EDIT MODAL -->
+<div id="editModal" class="modal hidden">
+  <div class="modal-content">
+    <button class="close-btn" id="closeModal">×</button>
+    <h2 data-i18n="editTask">ویرایش وظیفه</h2>
+    <form id="editForm">
+      <input type="hidden" id="editId">
+      <label for="editName" data-i18n="taskName">عنوان وظیفه</label>
+      <input id="editName" required maxlength="120">
+      <label for="editDescription" data-i18n="description">توضیحات</label>
+      <textarea id="editDescription" rows="3"></textarea>
+      <label for="editPriority" data-i18n="priority">اولویت</label>
+      <div class="priority-control">
+        <input id="editPriority" type="range" min="1" max="10" value="5">
+        <strong id="editPriorityValue">۵</strong>
+      </div>
+      <label for="editTime" data-i18n="time">ساعت</label>
+      <input id="editTime" type="time" required>
+      <label for="editSchedule" data-i18n="schedule">زمان‌بندی</label>
+      <select id="editSchedule">
+        <option value="always" data-i18n="always">همیشگی</option>
+        <option value="today" data-i18n="today">فقط امروز</option>
+        <option value="custom" data-i18n="custom">سفارشی</option>
+      </select>
+      <div id="editCustomDays" class="days-box hidden">
+        <p data-i18n="chooseDays">روزهای موردنظر را انتخاب کن:</p>
+        <div class="days-grid">
+          <label><input type="checkbox" value="6"><span data-i18n="sat">شنبه</span></label>
+          <label><input type="checkbox" value="0"><span data-i18n="sun">یکشنبه</span></label>
+          <label><input type="checkbox" value="1"><span data-i18n="mon">دوشنبه</span></label>
+          <label><input type="checkbox" value="2"><span data-i18n="tue">سه‌شنبه</span></label>
+          <label><input type="checkbox" value="3"><span data-i18n="wed">چهارشنبه</span></label>
+          <label><input type="checkbox" value="4"><span data-i18n="thu">پنجشنبه</span></label>
+          <label><input type="checkbox" value="5"><span data-i18n="fri">جمعه</span></label>
+        </div>
+      </div>
+      <button class="primary-btn full-btn" type="submit" data-i18n="saveChanges">ذخیره تغییرات</button>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
