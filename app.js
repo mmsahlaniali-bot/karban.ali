@@ -115,8 +115,13 @@ const translations = {
 };
 
 const defaults = {
-  theme:"light",accent:"#7658e8",language:"fa",font:"system",
-  alarmSound:"bell",timerSound:"bell"
+  theme:"light",
+  accent:"#7658e8",
+  language:"fa",
+  font:"system",
+  fontSize:"16",
+  alarmSound:"bell",
+  timerSound:"bell"
 };
 
 function loadJSON(key,fallback) {
@@ -171,30 +176,72 @@ function isForToday(task) {
   return false;
 }
 
+// FONT SETTINGS
+const fontFamilies = {
+  system: {
+    fa:"Tahoma,Arial,sans-serif",
+    en:"Arial,sans-serif"
+  },
+  vazirmatn:"Vazirmatn,sans-serif",
+  "noto-sans":"'Noto Sans Arabic',sans-serif",
+  "noto-naskh":"'Noto Naskh Arabic',serif",
+  amiri:"Amiri,serif",
+  markazi:"'Markazi Text',serif",
+  lalezar:"Lalezar,cursive",
+  cairo:"Cairo,sans-serif",
+  tajawal:"Tajawal,sans-serif",
+  "ibm-plex":"'IBM Plex Sans Arabic',sans-serif",
+  "reem-kufi":"'Reem Kufi',sans-serif",
+  changa:"Changa,sans-serif",
+  tahoma:"Tahoma,sans-serif",
+  arial:"Arial,sans-serif",
+  georgia:"Georgia,serif",
+  times:"'Times New Roman',serif",
+  verdana:"Verdana,sans-serif",
+  trebuchet:"'Trebuchet MS',sans-serif",
+  courier:"'Courier New',monospace"
+};
+
+function applyFontSettings() {
+  const selectedFont=fontFamilies[settings.font];
+
+  let family;
+  if (!selectedFont) {
+    family=fontFamilies.system[settings.language];
+  } else if (typeof selectedFont==="object") {
+    family=selectedFont[settings.language];
+  } else {
+    family=selectedFont;
+  }
+
+  document.body.style.fontFamily=family;
+  document.documentElement.style.setProperty(
+    "--app-font-size",
+    `${settings.fontSize}px`
+  );
+}
+
 function applySettings() {
   document.body.classList.toggle("dark",settings.theme==="dark");
   document.documentElement.style.setProperty("--accent",settings.accent);
   document.documentElement.lang=settings.language;
   document.documentElement.dir=settings.language==="fa"?"rtl":"ltr";
 
-  const fonts={
-    system:settings.language==="fa"?"Tahoma,Arial,sans-serif":"Arial,sans-serif",
-    tahoma:"Tahoma,sans-serif",
-    arial:"Arial,sans-serif",
-    georgia:"Georgia,serif"
-  };
-  document.body.style.fontFamily=fonts[settings.font]||fonts.system;
+  applyFontSettings();
 
   $("themeSelect").value=settings.theme;
   $("accentSelect").value=settings.accent;
   $("languageSelect").value=settings.language;
   $("fontSelect").value=settings.font;
+  $("fontSizeSelect").value=settings.fontSize;
   $("alarmSound").value=settings.alarmSound;
   $("timerSound").value=settings.timerSound;
 
   document.querySelectorAll("[data-i18n]").forEach(el=>{
     const key=el.dataset.i18n;
-    if (translations[settings.language][key]!==undefined) el.textContent=t(key);
+    if (translations[settings.language][key]!==undefined) {
+      el.textContent=t(key);
+    }
   });
 
   document.querySelectorAll("[data-placeholder]").forEach(el=>{
@@ -203,8 +250,8 @@ function applySettings() {
 
   $("pageTitle").textContent=t(currentPage);
   $("pageSubtitle").textContent=currentPage==="home"?t("welcomeText"):t(currentPage);
-
   $("timerStatus").textContent=timerRunning?t("timerRunning"):t("timerReady");
+
   render();
   updateTimerDisplay();
 }
@@ -456,6 +503,12 @@ $("languageSelect").addEventListener("change",e=>{
 
 $("fontSelect").addEventListener("change",e=>{
   settings.font=e.target.value;
+  saveSettings();
+  applySettings();
+});
+
+$("fontSizeSelect").addEventListener("change",e=>{
+  settings.fontSize=e.target.value;
   saveSettings();
   applySettings();
 });
