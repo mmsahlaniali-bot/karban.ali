@@ -6,10 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>کاربان | Karban</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cairo:wght@400;500;700&family=Changa:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Lalezar&family=Markazi+Text:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@400;500;700&family=Tajawal:wght@400;500;700&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="app">
-
   <aside class="sidebar">
     <div class="brand">
       <div class="brand-icon">K</div>
@@ -18,7 +20,6 @@
         <small>مدیریت هوشمند کارها</small>
       </div>
     </div>
-
     <nav class="navigation">
       <button class="nav-item active" data-page="home"><span>⌂</span><span data-i18n="home">خانه</span></button>
       <button class="nav-item" data-page="settings"><span>⚙</span><span data-i18n="settings">تنظیمات</span></button>
@@ -27,7 +28,6 @@
       <button class="nav-item" data-page="timer"><span>◷</span><span data-i18n="timer">تایمر</span></button>
       <button class="nav-item" data-page="alarm"><span>♬</span><span data-i18n="alarm">آلارم</span></button>
     </nav>
-
     <div class="sidebar-footer">✦ <span data-i18n="footer">هر روز یک قدم جلوتر</span></div>
   </aside>
 
@@ -43,7 +43,6 @@
       </div>
     </header>
 
-    <!-- HOME -->
     <section class="page active" id="home">
       <div class="welcome-card">
         <div>
@@ -54,22 +53,11 @@
         </div>
         <div class="welcome-art">✦</div>
       </div>
-
       <div class="stats-grid">
-        <div class="stat-card">
-          <span data-i18n="allTasks">همه کارها</span>
-          <strong id="totalCount">۰</strong>
-        </div>
-        <div class="stat-card">
-          <span data-i18n="completed">انجام‌شده</span>
-          <strong id="doneCount">۰</strong>
-        </div>
-        <div class="stat-card">
-          <span data-i18n="remaining">باقی‌مانده</span>
-          <strong id="remainingCount">۰</strong>
-        </div>
+        <div class="stat-card"><span data-i18n="allTasks">همه کارها</span><strong id="totalCount">۰</strong></div>
+        <div class="stat-card"><span data-i18n="completed">انجام‌شده</span><strong id="doneCount">۰</strong></div>
+        <div class="stat-card"><span data-i18n="remaining">باقی‌مانده</span><strong id="remainingCount">۰</strong></div>
       </div>
-
       <div class="content-card progress-card">
         <div class="progress-heading">
           <div>
@@ -78,12 +66,9 @@
           </div>
           <strong id="progressPercent">۰٪</strong>
         </div>
-        <div class="progress-track">
-          <div id="progressFill" class="progress-fill"></div>
-        </div>
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
         <p id="progressMessage" class="small-note">هنوز شروع نکردی؛ از اولین کار شروع کن!</p>
       </div>
-
       <div class="content-card quote-card">
         <span class="quote-mark">“</span>
         <h3 data-i18n="quoteTitle">جمله امروز</h3>
@@ -92,11 +77,9 @@
       </div>
     </section>
 
-    <!-- SETTINGS -->
     <section class="page" id="settings">
       <div class="content-card">
         <h2 data-i18n="appearance">ظاهر برنامه</h2>
-
         <div class="setting-row">
           <div><strong data-i18n="theme">تم برنامه</strong><p data-i18n="themeDesc">روشن یا تاریک</p></div>
           <select id="themeSelect">
@@ -104,12 +87,10 @@
             <option value="dark" data-i18n="dark">تاریک</option>
           </select>
         </div>
-
         <div class="setting-row">
           <div><strong data-i18n="color">رنگ اصلی</strong><p data-i18n="colorDesc">رنگ دکمه‌ها</p></div>
           <input type="color" id="accentSelect" value="#7658e8">
         </div>
-
         <div class="setting-row">
           <div><strong data-i18n="language">زبان</strong><p data-i18n="languageDesc">زبان برنامه</p></div>
           <select id="languageSelect">
@@ -119,44 +100,71 @@
         </div>
 
         <div class="setting-row">
-          <div><strong data-i18n="font">فونت</strong><p data-i18n="fontDesc">ظاهر نوشته‌ها</p></div>
+          <div><strong data-i18n="font">فونت</strong><p data-i18n="fontDesc">انتخاب فونت نوشته‌ها</p></div>
           <select id="fontSelect">
-            <option value="system" data-i18n="defaultFont">پیش‌فرض</option>
-            <option value="tahoma">Tahoma</option>
-            <option value="arial">Arial</option>
-            <option value="georgia">Georgia</option>
+            <optgroup label="فونت‌های فارسی">
+              <option value="system">پیش‌فرض</option>
+              <option value="vazirmatn">وزیرمتن</option>
+              <option value="noto-sans">نوتو سنس عربی</option>
+              <option value="noto-naskh">نوتو نسخ عربی</option>
+              <option value="amiri">امیری</option>
+              <option value="markazi">مرکزی</option>
+              <option value="lalezar">لاله‌زار</option>
+              <option value="cairo">قاهره</option>
+              <option value="tajawal">تجوال</option>
+              <option value="ibm-plex">آی‌بی‌ام پلکس</option>
+              <option value="reem-kufi">ریم کوفی</option>
+              <option value="changa">چانگا</option>
+            </optgroup>
+            <optgroup label="فونت‌های انگلیسی">
+              <option value="arial">Arial</option>
+              <option value="georgia">Georgia</option>
+              <option value="times">Times New Roman</option>
+              <option value="verdana">Verdana</option>
+              <option value="trebuchet">Trebuchet MS</option>
+              <option value="courier">Courier New</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div><strong>اندازه فونت</strong><p>اندازه نوشته‌های برنامه</p></div>
+          <select id="fontSizeSelect">
+            <option value="12">۱۲ پیکسل</option>
+            <option value="14">۱۴ پیکسل</option>
+            <option value="16" selected>۱۶ پیکسل</option>
+            <option value="18">۱۸ پیکسل</option>
+            <option value="20">۲۰ پیکسل</option>
+            <option value="22">۲۲ پیکسل</option>
+            <option value="24">۲۴ پیکسل</option>
+            <option value="28">۲۸ پیکسل</option>
+            <option value="32">۳۲ پیکسل</option>
           </select>
         </div>
       </div>
     </section>
 
-    <!-- ADD -->
     <section class="page" id="add">
       <div class="content-card form-card">
         <h2 data-i18n="newTask">ثبت وظیفه جدید</h2>
         <form id="taskForm">
           <label for="taskName" data-i18n="taskName">عنوان وظیفه</label>
           <input id="taskName" required maxlength="120" data-placeholder="taskPlaceholder" placeholder="مثلاً مطالعه کتاب">
-
           <label for="taskDescription" data-i18n="description">توضیحات</label>
           <textarea id="taskDescription" rows="3" data-placeholder="descriptionPlaceholder" placeholder="توضیحات اختیاری"></textarea>
-
           <label for="taskPriority" data-i18n="priority">اولویت از ۱ تا ۱۰</label>
           <div class="priority-control">
             <input id="taskPriority" type="range" min="1" max="10" value="5">
             <strong id="priorityValue">۵</strong>
           </div>
-
           <label for="taskTime" data-i18n="time">ساعت انجام / یادآوری</label>
           <input id="taskTime" type="time" required>
-
           <label for="taskSchedule" data-i18n="schedule">زمان‌بندی</label>
           <select id="taskSchedule">
             <option value="always" data-i18n="always">همیشگی</option>
             <option value="today" data-i18n="today">فقط امروز</option>
             <option value="custom" data-i18n="custom">سفارشی</option>
           </select>
-
           <div id="customDays" class="days-box hidden">
             <p data-i18n="chooseDays">روزهای موردنظر را انتخاب کن:</p>
             <div class="days-grid">
@@ -169,13 +177,11 @@
               <label><input type="checkbox" value="5"><span data-i18n="fri">جمعه</span></label>
             </div>
           </div>
-
           <button type="submit" class="primary-btn full-btn" data-i18n="saveTask">ذخیره وظیفه</button>
         </form>
       </div>
     </section>
 
-    <!-- TASKS -->
     <section class="page" id="tasks">
       <div class="list-heading">
         <div>
@@ -187,7 +193,6 @@
       <div id="taskList" class="task-list"></div>
     </section>
 
-    <!-- TIMER -->
     <section class="page" id="timer">
       <div class="content-card timer-card">
         <div class="timer-intro">
@@ -195,24 +200,12 @@
           <h2 data-i18n="timerTitle">تایمر کاربان</h2>
           <p data-i18n="timerDesc">زمان موردنظرت را تنظیم کن و شروع کن.</p>
         </div>
-
         <div class="timer-display" id="timerDisplay">00:00:00</div>
-
         <div class="timer-inputs">
-          <div>
-            <label for="timerHours" data-i18n="hours">ساعت</label>
-            <input id="timerHours" type="number" min="0" max="99" value="0">
-          </div>
-          <div>
-            <label for="timerMinutes" data-i18n="minutes">دقیقه</label>
-            <input id="timerMinutes" type="number" min="0" max="59" value="5">
-          </div>
-          <div>
-            <label for="timerSeconds" data-i18n="seconds">ثانیه</label>
-            <input id="timerSeconds" type="number" min="0" max="59" value="0">
-          </div>
+          <div><label for="timerHours" data-i18n="hours">ساعت</label><input id="timerHours" type="number" min="0" max="99" value="0"></div>
+          <div><label for="timerMinutes" data-i18n="minutes">دقیقه</label><input id="timerMinutes" type="number" min="0" max="59" value="5"></div>
+          <div><label for="timerSeconds" data-i18n="seconds">ثانیه</label><input id="timerSeconds" type="number" min="0" max="59" value="0"></div>
         </div>
-
         <div class="timer-sound">
           <label for="timerSound" data-i18n="finishSound">صدای پایان تایمر</label>
           <select id="timerSound">
@@ -223,23 +216,19 @@
           </select>
           <button class="secondary-btn" id="previewTimerSound" data-i18n="previewSound">شنیدن صدا</button>
         </div>
-
         <div class="timer-buttons">
           <button class="primary-btn" id="startTimer" data-i18n="startTimer">شروع</button>
           <button class="secondary-btn" id="pauseTimer" data-i18n="pauseTimer">توقف</button>
           <button class="secondary-btn" id="resetTimer" data-i18n="resetTimer">از نو</button>
         </div>
-
         <p id="timerStatus" class="timer-status" data-i18n="timerReady">تایمر آماده است.</p>
       </div>
     </section>
 
-    <!-- ALARM -->
     <section class="page" id="alarm">
       <div class="content-card">
         <h2 data-i18n="alarmSettings">تنظیم صدای آلارم</h2>
         <p data-i18n="alarmDesc">صدای موردعلاقه‌ات را انتخاب کن.</p>
-
         <label for="alarmSound" data-i18n="alarmSound">صدای آلارم</label>
         <select id="alarmSound">
           <option value="bell" data-i18n="bell">زنگ ملایم</option>
@@ -247,23 +236,19 @@
           <option value="beep" data-i18n="beep">بوق کوتاه</option>
           <option value="custom" data-i18n="personalSound">صدای شخصی</option>
         </select>
-
         <button class="secondary-btn" id="testAlarm" data-i18n="testSound">پخش صدای آزمایشی</button>
-
         <div class="upload-box">
           <strong data-i18n="uploadSound">افزودن صدای دلخواه</strong>
           <p data-i18n="uploadDesc">فایل صوتی خودت را انتخاب کن.</p>
           <input id="soundFile" type="file" accept="audio/*">
           <p id="soundStatus" class="small-note"></p>
         </div>
-
         <div class="alarm-note" data-i18n="alarmNote">برای اجرای آلارم، کاربان باید در مرورگر باز باشد.</div>
       </div>
     </section>
   </main>
 </div>
 
-<!-- EDIT MODAL -->
 <div id="editModal" class="modal hidden">
   <div class="modal-content">
     <button class="close-btn" id="closeModal">×</button>
